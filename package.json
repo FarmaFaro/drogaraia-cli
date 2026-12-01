@@ -1,0 +1,12 @@
+{
+  "name": "drogaraia-cli",
+  "version": "0.1.0",
+  "description": "Consulta de catálogo, preços e estoque das farmácias Raia",
+  "type": "module",
+  "bin": {"drogaraia": "./bin/drogaraia.js"},
+  "exports": "./src/index.js",
+  "files": ["bin", "src"],
+  "engines": {"node": ">=20"},
+  "scripts": {"test": "node --test"},
+  "license": "MIT"
+}
