@@ -26,7 +26,7 @@ export async function postJson(url, body, headers = {}, onResponseBytes) {
     child.on('error', reject);
     child.stdin.on('error', reject);
     child.on('close', code => {
-      if (code !== 0) return reject(new Error('curl terminou com código ' + code));
+      if (code !== 0) return reject(new NetworkError('curl terminou com código ' + code));
       const raw = Buffer.concat(chunks);
       const end = raw.lastIndexOf(10);
       const status = Number(raw.subarray(end + 1).toString());
@@ -39,3 +39,5 @@ export async function postJson(url, body, headers = {}, onResponseBytes) {
     child.stdin.end(JSON.stringify(body));
   });
 }
+
+export class NetworkError extends Error {}
